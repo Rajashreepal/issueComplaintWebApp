@@ -1,0 +1,15 @@
+@model ComplaintTracker.Models.ComplaintStatus
+
+@{
+    var (cls, icon) = Model switch
+    {
+        ComplaintTracker.Models.ComplaintStatus.Open => ("bg-danger", "bi-circle-fill"),
+        ComplaintTracker.Models.ComplaintStatus.InProgress => ("bg-warning text-dark", "bi-arrow-clockwise"),
+        ComplaintTracker.Models.ComplaintStatus.Resolved => ("bg-success", "bi-check-circle-fill"),
+        _ => ("bg-secondary", "bi-question-circle")
+    };
+}
+
+<span class="badge @cls">
+    <i class="bi @icon me-1"></i>@Model.ToString()
+</span>

@@ -1,0 +1,14 @@
+@model ComplaintTracker.Models.ComplaintPriority
+
+@{
+    var cls = Model switch
+    {
+        ComplaintTracker.Models.ComplaintPriority.Critical => "bg-danger",
+        ComplaintTracker.Models.ComplaintPriority.High => "bg-orange text-dark",
+        ComplaintTracker.Models.ComplaintPriority.Medium => "bg-warning text-dark",
+        ComplaintTracker.Models.ComplaintPriority.Low => "bg-info text-dark",
+        _ => "bg-secondary"
+    };
+}
+
+<span class="badge @cls">@Model</span>

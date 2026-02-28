@@ -1,0 +1,50 @@
+@model ComplaintTracker.Models.ApplicationUser
+@{
+    ViewData["Title"] = "Profile";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow border-0">
+            <div class="card-header bg-primary text-white py-3">
+                <h5 class="mb-0"><i class="bi bi-person-circle me-2"></i>My Profile</h5>
+            </div>
+            <div class="card-body p-4">
+                <dl class="row">
+                    <dt class="col-sm-4">Full Name</dt>
+                    <dd class="col-sm-8">@Model.FullName</dd>
+                    <dt class="col-sm-4">Email</dt>
+                    <dd class="col-sm-8">@Model.Email</dd>
+                    <dt class="col-sm-4">Department</dt>
+                    <dd class="col-sm-8">@(Model.Department ?? "—")</dd>
+                    <dt class="col-sm-4">Member Since</dt>
+                    <dd class="col-sm-8">@Model.RegisteredAt.ToString("dd MMM yyyy")</dd>
+                    <dt class="col-sm-4">Role</dt>
+                    <dd class="col-sm-8">
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <span class="badge bg-danger">Administrator</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-primary">User</span>
+                        }
+                    </dd>
+                </dl>
+                <hr />
+                @if (User.IsInRole("Admin"))
+                {
+                    <a asp-controller="Admin" asp-action="Dashboard" class="btn btn-primary">
+                        <i class="bi bi-speedometer2 me-1"></i>Go to Dashboard
+                    </a>
+                }
+                else
+                {
+                    <a asp-controller="Complaint" asp-action="Index" class="btn btn-primary">
+                        <i class="bi bi-list-ul me-1"></i>My Complaints
+                    </a>
+                }
+            </div>
+        </div>
+    </div>
+</div>

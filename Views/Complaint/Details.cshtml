@@ -1,0 +1,175 @@
+@model ComplaintDetailsViewModel
+@{
+    ViewData["Title"] = "Complaint Details";
+    var c = Model.Complaint;
+    var isAdmin = User.IsInRole("Admin");
+}
+
+<div class="d-flex align-items-center mb-3">
+    @if (isAdmin)
+    {
+        <a asp-controller="Admin" asp-action="Dashboard" class="btn btn-sm btn-outline-secondary me-3">
+            <i class="bi bi-arrow-left"></i> Back
+        </a>
+    }
+    else
+    {
+        <a asp-controller="Complaint" asp-action="Index" class="btn btn-sm btn-outline-secondary me-3">
+            <i class="bi bi-arrow-left"></i> Back
+        </a>
+    }
+    <h3 class="mb-0">Complaint #@c.Id</h3>
+</div>
+
+<div class="row g-4">
+    <!-- Main Info -->
+    <div class="col-lg-8">
+        <div class="card shadow-sm border-0 mb-4">
+            <div class="card-header d-flex justify-content-between align-items-center bg-light py-3">
+                <h5 class="mb-0">@c.Title</h5>
+                <partial name="_StatusBadge" model="c.Status" />
+            </div>
+            <div class="card-body p-4">
+                <div class="row mb-3 g-2">
+                    <div class="col-sm-6">
+                        <small class="text-muted d-block">Category</small>
+                        <span class="badge bg-secondary fs-6">@c.Category</span>
+                    </div>
+                    <div class="col-sm-6">
+                        <small class="text-muted d-block">Priority</small>
+                        <partial name="_PriorityBadge" model="c.Priority" />
+                    </div>
+                    <div class="col-sm-6">
+                        <small class="text-muted d-block">Submitted by</small>
+                        <strong>@(c.User?.FullName ?? "Unknown")</strong>
+                    </div>
+                    <div class="col-sm-6">
+                        <small class="text-muted d-block">Assigned Admin</small>
+                        <strong>@(c.AssignedAdmin?.FullName ?? "Not assigned")</strong>
+                    </div>
+                    <div class="col-sm-6">
+                        <small class="text-muted d-block">Created</small>
+                        @c.CreatedAt.ToString("dd MMM yyyy, HH:mm")
+                    </div>
+                    <div class="col-sm-6">
+                        <small class="text-muted d-block">Last Updated</small>
+                        @c.UpdatedAt.ToString("dd MMM yyyy, HH:mm")
+                    </div>
+                </div>
+                <hr />
+                <h6 class="text-muted">Description</h6>
+                <p class="mt-2">@c.Description</p>
+            </div>
+        </div>
+
+        <!-- Comment History -->
+        <div class="card shadow-sm border-0 mb-4">
+            <div class="card-header bg-light py-3">
+                <h6 class="mb-0"><i class="bi bi-chat-left-dots me-2"></i>Activity & Comments</h6>
+            </div>
+            <div class="card-body p-0">
+                @if (!c.Comments.Any())
+                {
+                    <p class="text-muted text-center py-4">No comments yet.</p>
+                }
+                else
+                {
+                    <ul class="list-group list-group-flush">
+                        @foreach (var comment in c.Comments.OrderBy(cm => cm.CreatedAt))
+                        {
+                            <li class="list-group-item px-4 py-3 @(comment.IsAdminComment ? "bg-light" : "")">
+                                <div class="d-flex justify-content-between mb-1">
+                                    <strong>
+                                        @if (comment.IsAdminComment)
+                                        {
+                                            <i class="bi bi-shield-fill text-primary me-1"></i>
+                                        }
+                                        @(comment.User?.FullName ?? "Unknown")
+                                        @if (comment.IsAdminComment) { <span class="badge bg-primary ms-1 small">Admin</span> }
+                                    </strong>
+                                    <small class="text-muted">@comment.CreatedAt.ToString("dd MMM yyyy, HH:mm")</small>
+                                </div>
+                                @if (comment.StatusChangedTo.HasValue)
+                                {
+                                    <div class="mb-1">
+                                        <span class="badge bg-info text-dark small me-1">Status Update</span>
+                                        <partial name="_StatusBadge" model="comment.StatusChangedTo.Value" />
+                                    </div>
+                                }
+                                <p class="mb-0">@comment.Content</p>
+                            </li>
+                        }
+                    </ul>
+                }
+            </div>
+        </div>
+
+        <!-- Add Comment -->
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-light py-3">
+                <h6 class="mb-0"><i class="bi bi-chat-left-plus me-2"></i>Add Comment</h6>
+            </div>
+            <div class="card-body p-4">
+                <form asp-controller="@(isAdmin ? "Admin" : "Complaint")" asp-action="AddComment" method="post">
+                    <input type="hidden" name="complaintId" value="@c.Id" />
+                    <textarea name="content" class="form-control mb-2" rows="3" placeholder="Write a comment..."></textarea>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-send me-1"></i>Post Comment
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Sidebar -->
+    @if (isAdmin && c.Status != ComplaintStatus.Resolved)
+    {
+        <div class="col-lg-4">
+            <div class="card shadow-sm border-0 border-start border-4 border-primary">
+                <div class="card-header bg-primary text-white py-3">
+                    <h6 class="mb-0"><i class="bi bi-gear me-2"></i>Update Status</h6>
+                </div>
+                <div class="card-body p-4">
+                    <form asp-controller="Admin" asp-action="UpdateStatus" method="post">
+                        <input type="hidden" name="ComplaintId" value="@c.Id" />
+
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">New Status</label>
+                            <select name="Status" class="form-select">
+                                @if (c.Status == ComplaintStatus.Open)
+                                {
+                                    <option value="InProgress">In Progress</option>
+                                }
+                                @if (c.Status == ComplaintStatus.InProgress)
+                                {
+                                    <option value="Open">Open</option>
+                                    <option value="Resolved">Resolved</option>
+                                }
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Comment (optional)</label>
+                            <textarea name="Comment" class="form-control" rows="3"
+                                placeholder="Add a note about this status change..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">
+                            <i class="bi bi-arrow-repeat me-1"></i>Update Status
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    }
+    @if (isAdmin && c.Status == ComplaintStatus.Resolved)
+    {
+        <div class="col-lg-4">
+            <div class="card shadow-sm border-0 border-start border-4 border-success">
+                <div class="card-body p-4 text-center">
+                    <i class="bi bi-check-circle-fill text-success" style="font-size:3rem"></i>
+                    <h5 class="mt-2 text-success">Resolved</h5>
+                    <p class="text-muted small">This complaint has been resolved.</p>
+                </div>
+            </div>
+        </div>
+    }
+</div>

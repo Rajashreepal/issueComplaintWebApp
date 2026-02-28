@@ -1,0 +1,55 @@
+@{
+    ViewData["Title"] = "Welcome";
+}
+
+<div class="row align-items-center min-vh-75 py-5">
+    <div class="col-lg-6 text-center text-lg-start">
+        <h1 class="display-4 fw-bold text-primary mb-3">
+            <i class="bi bi-clipboard2-check-fill me-2"></i>Complaint Tracker
+        </h1>
+        <p class="lead text-muted mb-4">
+            A centralized platform to raise, track, and resolve campus issues efficiently.
+            Get real-time status updates and transparent communication throughout the process.
+        </p>
+        <div class="d-flex gap-3 justify-content-center justify-content-lg-start">
+            <a asp-controller="Account" asp-action="Register" class="btn btn-primary btn-lg px-4">
+                <i class="bi bi-person-plus me-2"></i>Get Started
+            </a>
+            <a asp-controller="Account" asp-action="Login" class="btn btn-outline-primary btn-lg px-4">
+                <i class="bi bi-box-arrow-in-right me-2"></i>Login
+            </a>
+        </div>
+    </div>
+    <div class="col-lg-6 mt-5 mt-lg-0">
+        <div class="row g-3">
+            <div class="col-6">
+                <div class="card border-0 shadow-sm h-100 text-center p-4 bg-primary bg-opacity-10">
+                    <i class="bi bi-plus-circle-fill text-primary fs-1 mb-2"></i>
+                    <h5>Raise Issues</h5>
+                    <p class="small text-muted">Submit complaints with category and priority</p>
+                </div>
+            </div>
+            <div class="col-6">
+                <div class="card border-0 shadow-sm h-100 text-center p-4 bg-warning bg-opacity-10">
+                    <i class="bi bi-arrow-repeat text-warning fs-1 mb-2"></i>
+                    <h5>Track Status</h5>
+                    <p class="small text-muted">Follow Open → In Progress → Resolved lifecycle</p>
+                </div>
+            </div>
+            <div class="col-6">
+                <div class="card border-0 shadow-sm h-100 text-center p-4 bg-success bg-opacity-10">
+                    <i class="bi bi-chat-left-dots-fill text-success fs-1 mb-2"></i>
+                    <h5>Comment History</h5>
+                    <p class="small text-muted">Full communication trail on each complaint</p>
+                </div>
+            </div>
+            <div class="col-6">
+                <div class="card border-0 shadow-sm h-100 text-center p-4 bg-info bg-opacity-10">
+                    <i class="bi bi-speedometer2 text-info fs-1 mb-2"></i>
+                    <h5>Admin Dashboard</h5>
+                    <p class="small text-muted">Admins manage and resolve issues centrally</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
