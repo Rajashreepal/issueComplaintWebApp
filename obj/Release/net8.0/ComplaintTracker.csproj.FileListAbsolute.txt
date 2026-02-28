@@ -253,3 +253,9 @@ D:\.NET\ComplaintTracker\obj\Release\net8.0\refint\ComplaintTracker.dll
 D:\.NET\ComplaintTracker\obj\Release\net8.0\ComplaintTracker.pdb
 D:\.NET\ComplaintTracker\obj\Release\net8.0\ComplaintTracker.genruntimeconfig.cache
 D:\.NET\ComplaintTracker\obj\Release\net8.0\ref\ComplaintTracker.dll
+D:\.NET\ComplaintTracker\bin\Release\net8.0\publish\web.config
+D:\.NET\ComplaintTracker\bin\Release\net8.0\publish\appsettings.json
+D:\.NET\ComplaintTracker\bin\Release\net8.0\publish\ComplaintTracker.deps.json
+D:\.NET\ComplaintTracker\bin\Release\net8.0\publish\ComplaintTracker.runtimeconfig.json
+D:\.NET\ComplaintTracker\bin\Release\net8.0\publish\ComplaintTracker.staticwebassets.endpoints.json
+D:\.NET\ComplaintTracker\obj\Release\net8.0\ComplaintTracker.sourcelink.json

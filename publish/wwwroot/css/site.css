@@ -7,9 +7,57 @@
     --ct-danger: #dc2626;
 }
 
+/* Light mode */
+[data-bs-theme="light"] {
+    --bg-body: #f8fafc;
+    --bg-card: #ffffff;
+    --text-primary: #1e293b;
+    --text-secondary: #64748b;
+    --border-color: #e2e8f0;
+}
+
+/* Dark mode */
+[data-bs-theme="dark"] {
+    --bg-body: #0f172a;
+    --bg-card: #1e293b;
+    --text-primary: #f1f5f9;
+    --text-secondary: #94a3b8;
+    --border-color: #334155;
+}
+
+[data-bs-theme="dark"] body {
+    background-color: var(--bg-body);
+    color: var(--text-primary);
+}
+
+[data-bs-theme="dark"] .card {
+    background-color: var(--bg-card);
+    border-color: var(--border-color);
+}
+
+[data-bs-theme="dark"] .table {
+    color: var(--text-primary);
+}
+
+[data-bs-theme="dark"] .list-group-item {
+    background-color: var(--bg-card);
+    border-color: var(--border-color);
+    color: var(--text-primary);
+}
+
+[data-bs-theme="dark"] .list-group-item:nth-child(odd).bg-light {
+    background-color: #334155 !important;
+}
+
+[data-bs-theme="dark"] footer {
+    background-color: var(--bg-card) !important;
+    border-color: var(--border-color) !important;
+}
+
 body {
-    background-color: #f8fafc;
+    background-color: var(--bg-body);
     font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    transition: background-color 0.3s ease;
 }
 
 .navbar-brand {
@@ -19,6 +67,7 @@ body {
 
 .card {
     border-radius: 12px;
+    transition: background-color 0.3s ease;
 }
 
 .card-header {
@@ -45,6 +94,21 @@ body {
 
 .min-vh-75 {
     min-height: 75vh;
+}
+
+/* Theme toggle button */
+#themeToggle {
+    border: none;
+    padding: 0.5rem 1rem;
+    transition: transform 0.3s ease;
+}
+
+#themeToggle:hover {
+    transform: scale(1.1);
+}
+
+#themeIcon {
+    font-size: 1.2rem;
 }
 
 /* Status badge animation */

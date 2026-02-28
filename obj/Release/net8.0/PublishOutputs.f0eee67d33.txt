@@ -1,5 +1,10 @@
 D:\.NET\ComplaintTracker\publish\ComplaintTracker.exe
+D:\.NET\ComplaintTracker\publish\publish\web.config
 D:\.NET\ComplaintTracker\publish\appsettings.json
+D:\.NET\ComplaintTracker\publish\publish\appsettings.json
+D:\.NET\ComplaintTracker\publish\publish\ComplaintTracker.deps.json
+D:\.NET\ComplaintTracker\publish\publish\ComplaintTracker.runtimeconfig.json
+D:\.NET\ComplaintTracker\publish\publish\ComplaintTracker.staticwebassets.endpoints.json
 D:\.NET\ComplaintTracker\publish\ComplaintTracker.dll
 D:\.NET\ComplaintTracker\publish\ComplaintTracker.deps.json
 D:\.NET\ComplaintTracker\publish\ComplaintTracker.runtimeconfig.json
